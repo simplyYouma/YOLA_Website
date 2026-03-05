@@ -1,0 +1,78 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Merchant {
+  id              String   @id @default(uuid())
+  email           String   @unique
+  name            String
+  offerType       OfferType
+  status          Status   @default(LEAD)
+  
+  // Renseignements Data Science / Métier
+  businessName    String
+  category        String
+  businessStatus  String?  // Ex: "En projet", "Actif depuis peu", "Bien établi"
+  monthlyCustomers String? // "Moins de 10", "10-50", "Plus de 50"
+  budget          String?  // Fourchette d'investissement souhaitée
+  desiredFeatures String[] // Checkboxes (ex: "Paiement en ligne", "Gestion de stock")
+  
+  // Infrastructure Technique
+  siteUrl         String?  // URL Netlify auto-générée
+  netlifySiteId   String?  // ID API
+  permissions     Json?    // Ex: { hasAnalytics: true, hasMobileMoney: false }
+  
+  createdAt       DateTime @default(now())
+}
+
+model Application {
+  id              String   @id @default(uuid())
+  offerType       OfferType
+  status          AppStatus @default(NEW)
+  email           String   @unique
+  
+  // Full Form Data Cache
+  formData        Json     // Stocke toutes les réponses du Multistep Form
+  
+  createdAt       DateTime @default(now())
+}
+
+model User { // Admin Users via NextAuth
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String   // Haché (Bcrypt)
+  role      Role     @default(ADMIN)
+}
+
+enum OfferType {
+  STARTER
+  MARKETHUB
+  PREMIUM
+}
+
+enum AppStatus {
+  NEW
+  ANALYSIS
+  ACCEPTED
+  REJECTED
+  DEPLOYED
+}
+
+enum Status {
+  LEAD
+  ACTIVE
+  SUSPENDED
+}
+
+enum Role {
+  ADMIN
+  VIEWER
+}

@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: yola_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: yolapassword
+      POSTGRES_DB: yola
+    ports:
+      - "5440:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - web
+
+  yola-website:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: yola_website
+    restart: always
+    ports:
+      - "3004:3004"
+    env_file:
+      - .env
+    depends_on:
+      - db
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.yola-website.rule=Host(`yola.local`)"
+      - "traefik.http.routers.yola-website.entrypoints=web"
+      - "traefik.http.services.yola-website.loadbalancer.server.port=3004"
+    networks:
+      - web
+
+volumes:
+  pgdata:
+
+
+networks:
+  web:
+    external: true

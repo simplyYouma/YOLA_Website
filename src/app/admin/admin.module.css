@@ -1,0 +1,412 @@
+/* Admin Layout Variables & Structure */
+.adminContainer {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--accent);
+    /* Light gray/off-white background */
+    font-family: var(--font-sans);
+    color: var(--foreground);
+}
+
+.sidebar {
+    width: 260px;
+    background-color: var(--primary);
+    /* Deep black */
+    color: var(--primary-foreground);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.04);
+    z-index: 10;
+}
+
+.sidebarHeader {
+    padding: 2.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebarHeader h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--highlight);
+    /* Lime Green */
+    letter-spacing: -0.02em;
+}
+
+.badge {
+    background-color: rgba(212, 246, 77, 0.1);
+    color: var(--highlight);
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.sidebarNav {
+    padding: 2rem 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.navLink {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 2rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+    border-left: 3px solid transparent;
+}
+
+.navLink:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--primary-foreground);
+    border-left-color: var(--highlight);
+}
+
+.sidebarFooter {
+    padding: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.adminProfile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+}
+
+.mainContent {
+    flex: 1;
+    padding: 3rem 4rem;
+    overflow-y: auto;
+}
+
+/* Dashboard Metrics & Layout */
+.topMetrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.metricCard {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.metricCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08);
+}
+
+.metricHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.metricValue {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+/* Colors for specific metrics */
+.metricTotal .metricHeader {
+    color: var(--muted);
+}
+
+.metricPending .metricHeader {
+    color: #D97706;
+}
+
+/* Orange */
+.metricAccepted .metricHeader {
+    color: #059669;
+}
+
+/* Green */
+
+.dashboardGrid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 2rem;
+}
+
+.panel {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+}
+
+.panelTitle {
+    font-size: 1.3rem;
+    margin: 0 0 2rem 0;
+    color: var(--foreground);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.leadList {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.leadCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: var(--transition);
+    cursor: pointer;
+    background: var(--background);
+}
+
+.leadCard:hover {
+    border-color: #CBD5E1;
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.03);
+    transform: translateY(-2px);
+}
+
+.leadInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.leadNameRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.leadName {
+    color: var(--foreground);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.leadMeta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.metaItem {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.metaDivider {
+    color: #E2E8F0;
+}
+
+.offerBadge {
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--accent);
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btnDeploy {
+    background: var(--highlight);
+    color: var(--primary);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btnDeploy:hover {
+    background: #c3e536;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -5px rgba(212, 246, 77, 0.4);
+}
+
+.btnMore {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    padding: 8px;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.btnMore:hover {
+    background: var(--accent);
+    color: var(--foreground);
+}
+
+.emptyState {
+    text-align: center;
+    color: var(--muted);
+    padding: 4rem 0;
+    font-size: 1rem;
+}
+
+/* Login Page Styles */
+.loginContainer {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary);
+    background-image: radial-gradient(circle at 50% 0%, rgba(212, 246, 77, 0.1) 0%, transparent 50%);
+}
+
+.loginCard {
+    background: rgba(25, 25, 25, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 4rem 3rem;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.loginHeader {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.iconWrapper {
+    width: 64px;
+    height: 64px;
+    background-color: var(--highlight);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 0 30px rgba(212, 246, 77, 0.2);
+}
+
+.loginHeader h1 {
+    font-size: 1.8rem;
+    color: var(--primary-foreground);
+    margin: 0 0 0.5rem 0;
+}
+
+.loginHeader p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.formGroup label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.formGroup input {
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    outline: none;
+    font-size: 1rem;
+    color: white;
+    transition: var(--transition);
+}
+
+.formGroup input:focus {
+    border-color: var(--highlight);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 4px rgba(212, 246, 77, 0.1);
+}
+
+.loginButton {
+    background-color: var(--highlight);
+    color: var(--primary);
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: var(--transition);
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+}
+
+.loginButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(212, 246, 77, 0.4);
+    background-color: #c3e536;
+}
+
+.loginButton:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.errorAlert {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #FCA5A5;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    text-align: center;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}

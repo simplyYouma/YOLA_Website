@@ -1,0 +1,316 @@
+.container {
+    min-height: 100vh;
+    padding: 4rem 2rem;
+    background-color: #FAFAFB;
+    color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-sans);
+}
+
+.formCard {
+    background: #FFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 40px;
+    padding: 4rem 3rem;
+    width: 100%;
+    max-width: 700px;
+    box-shadow: 0 40px 60px -20px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: #000;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    color: #555;
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Progress Bar Styles */
+.progressContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+    position: relative;
+    padding: 0 1rem;
+}
+
+.progressLine {
+    position: absolute;
+    top: 50%;
+    left: 2rem;
+    right: 2rem;
+    height: 4px;
+    background: #E5E7EB;
+    z-index: 0;
+    transform: translateY(-50%);
+    border-radius: 4px;
+}
+
+.progressLineActive {
+    position: absolute;
+    top: 50%;
+    left: 2rem;
+    height: 4px;
+    background: var(--highlight);
+    z-index: 1;
+    transform: translateY(-50%);
+    transition: width 0.4s ease;
+    border-radius: 4px;
+}
+
+.stepNode {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #FFF;
+    border: 3px solid #E5E7EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+    color: #999;
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+.stepNodeActive {
+    border-color: #000;
+    background: #000;
+    color: var(--highlight);
+}
+
+.stepNodeCompleted {
+    border-color: var(--highlight);
+    background: var(--highlight);
+    color: #000;
+}
+
+/* Form Groups */
+.formGroup {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #000;
+    font-size: 0.95rem;
+}
+
+.input,
+.textarea,
+.select {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border: 2px solid #E5E7EB;
+    border-radius: 16px;
+    font-family: inherit;
+    font-size: 1rem;
+    background: #FCFCFD;
+    color: #000;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+    outline: none;
+    border-color: #000;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(212, 246, 77, 0.4);
+}
+
+.select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+    cursor: pointer;
+}
+
+.textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Offer Picker Matrix */
+.offerPicker {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.offerCard {
+    border: 2px solid #E5E7EB;
+    border-radius: 20px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    background: #FFF;
+    transition: all 0.3s ease;
+}
+
+.offerCard:hover {
+    border-color: #000;
+}
+
+.offerCardActive {
+    border-color: #000;
+    background: #000;
+    color: var(--highlight);
+}
+
+.offerName {
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: inherit;
+}
+
+.offerCardActive .offerName {
+    color: var(--highlight);
+}
+
+.offerDesc {
+    font-size: 0.8rem;
+    color: #666;
+    font-weight: 600;
+}
+
+.offerCardActive .offerDesc {
+    color: #FFF;
+}
+
+/* Checkbox specific styles based on requirement */
+.checkboxGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.checkboxItem {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: #F4F5F0;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.checkboxItem:hover {
+    border-color: var(--highlight);
+}
+
+.checkboxItem input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #000;
+    cursor: pointer;
+}
+
+.checkboxItem label {
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Navigation Buttons */
+.navButtons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    gap: 1.5rem;
+}
+
+.btnBack {
+    background: transparent;
+    border: 2px solid #E5E7EB;
+    color: #000;
+    padding: 1rem 2rem;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btnBack:hover {
+    border-color: #000;
+    background: #F4F5F0;
+}
+
+.btnNext {
+    background: #000;
+    border: none;
+    color: var(--highlight);
+    padding: 1rem 2rem;
+    border-radius: 99px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btnNext:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(212, 246, 77, 0.4);
+}
+
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #666;
+    margin-bottom: 2rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.backLink:hover {
+    color: #000;
+}
+
+@media (max-width: 600px) {
+    .offerPicker {
+        grid-template-columns: 1fr;
+    }
+
+    .formCard {
+        padding: 2rem 1.5rem;
+        border-radius: 24px;
+    }
+
+    .title {
+        font-size: 1.8rem;
+    }
+}

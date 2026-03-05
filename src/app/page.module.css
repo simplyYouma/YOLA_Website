@@ -1,0 +1,802 @@
+/* Hybrid Style Base for Yola x ProFinance Lime Aesthetic */
+
+.main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    position: relative;
+    z-index: 1;
+}
+
+/* NAVBAR */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    width: 100%;
+    position: relative;
+    z-index: 50;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    letter-spacing: -0.02em;
+    color: #111;
+}
+
+.navLinks {
+    display: flex;
+    gap: 3rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #444;
+}
+
+/* HERO LAYOUT */
+.heroLayout {
+    display: flex;
+    padding: 1rem 4rem 4rem;
+    gap: 2rem;
+    min-height: 85vh;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.heroLeftBox {
+    flex: 1.1;
+    background-color: var(--highlight);
+    /* LIME GREEN */
+    border-radius: 40px;
+    padding: 5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.heroRightBox {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+/* HERO LEFT CONTENT */
+.giftBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.05);
+    color: #111;
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    width: fit-content;
+}
+
+.heroTitle {
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 2rem;
+    letter-spacing: -0.04em;
+    color: #000;
+}
+
+.heroSubtitle {
+    font-size: 1.15rem;
+    max-width: 90%;
+    margin-bottom: 3rem;
+    line-height: 1.6;
+    color: #222;
+    font-weight: 500;
+}
+
+.heroActions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    z-index: 20;
+}
+
+.glowButton {
+    background: #000;
+    color: #fff;
+    padding: 18px 32px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+.glowButton:hover {
+    transform: translateY(-3px);
+}
+
+.pwaInstallBtn {
+    background: #000;
+    color: #fff;
+    padding: 14px 20px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 99px;
+    /* Rounded pill like the ProFinance apple button */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.pwaInstallBtn:hover {
+    transform: translateY(-2px);
+    background: #222;
+}
+
+.heroLink {
+    font-weight: 700;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+}
+
+.scribbleArrow {
+    position: absolute;
+    bottom: 5%;
+    right: 5%;
+    width: 200px;
+    height: 200px;
+    opacity: 0.8;
+}
+
+/* THE FLOATING PHONES RECREATION */
+.phoneStackContainer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 600px;
+}
+
+.phoneOuter {
+    width: 100%;
+    height: 100%;
+    border-radius: 36px;
+    overflow: hidden;
+    background-color: #FFF;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.dynamicIsland {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85px;
+    height: 24px;
+    background-color: #000;
+    border-radius: 12px;
+    z-index: 30;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 8px;
+}
+
+.diCamera {
+    width: 8px;
+    height: 8px;
+    background: #0A0A0A;
+    border-radius: 50%;
+    border: 1px solid #222;
+}
+
+.diSensor {
+    width: 6px;
+    height: 6px;
+    background: #1A1A1A;
+    border-radius: 50%;
+    margin-left: 4px;
+}
+
+.statusTime {
+    position: absolute;
+    top: 12px;
+    left: 22px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #111;
+    z-index: 30;
+}
+
+.statusIcons {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    color: #111;
+    z-index: 30;
+}
+
+.homeBar {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35%;
+    height: 4px;
+    background: #111;
+    border-radius: 10px;
+    z-index: 30;
+}
+
+.phoneInner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+.mockupCenter {
+    width: 280px;
+    height: 580px;
+    position: absolute;
+    border: 8px solid #000;
+    border-radius: 46px;
+    /* 36 + 10 */
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+    z-index: 20;
+}
+
+.mockupCenterPos {
+    top: -5%;
+    left: 45%;
+    transform: translateX(-50%);
+    z-index: 20;
+}
+
+.mockupSide {
+    width: 250px;
+    height: 500px;
+    position: absolute;
+    border: 8px solid #000;
+    border-radius: 46px;
+    z-index: 15;
+    background: #fff;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.mockupLeftPos {
+    top: 50%;
+    left: -15%;
+    transform: rotate(-10deg);
+    z-index: 25;
+}
+
+.mockupRightPos {
+    top: 15%;
+    right: -10%;
+    transform: rotate(15deg);
+    z-index: 10;
+}
+
+/* SCROLLING TICKER */
+.tickerContainer {
+    width: 100vw;
+    background: #000;
+    padding: 1.2rem 0;
+    overflow: hidden;
+    position: relative;
+    margin-top: 2rem;
+}
+
+.tickerTrack {
+    display: flex;
+    white-space: nowrap;
+    animation: scrollTicker 30s linear infinite;
+    gap: 3rem;
+    font-weight: 700;
+    color: #D4F64D;
+    /* LIME GREEN */
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    align-items: center;
+}
+
+@keyframes scrollTicker {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* ELEGANT GLOW ANIMATIONS */
+.glowText {
+    background: linear-gradient(110deg, #111 20%, #B8C1B0 50%, #111 80%);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shineText 6s linear infinite;
+    display: inline-block;
+}
+
+@keyframes shineText {
+    0% {
+        background-position: 200% center;
+    }
+
+    100% {
+        background-position: -200% center;
+    }
+}
+
+.glowCard {
+    position: relative;
+    overflow: hidden;
+}
+
+.glowCard::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 25%;
+    height: 200%;
+    background: linear-gradient(to right,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.25) 50%,
+            rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    animation: sweepMetal 7s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+    animation-delay: 2s;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes sweepMetal {
+    0% {
+        left: -100%;
+    }
+
+    50% {
+        left: 200%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+/* BIG BENTO SECTIONS */
+.whySectionContainer {
+    padding: 6rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.whyHeader {
+    margin-bottom: 4rem;
+    max-width: 800px;
+}
+
+.hugeTitle {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+}
+
+.hugeSubtitle {
+    font-size: 1.2rem;
+    color: #444;
+    line-height: 1.5;
+}
+
+.bentoGridAlt {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem;
+}
+
+.bentoLargeAlt {
+    background: #F4F5F0;
+    border-radius: 30px;
+    padding: 4rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid #E5E7EB;
+}
+
+.bentoQuoteIcon {
+    position: absolute;
+    right: 2rem;
+    top: 2rem;
+    color: #D4F64D;
+    opacity: 0.5;
+}
+
+.bentoIconWrapper {
+    background: var(--highlight);
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    color: #000;
+}
+
+.bentoLargeAlt h3 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.bentoLargeAlt p {
+    font-size: 1.15rem;
+    color: #555;
+    line-height: 1.6;
+    max-width: 90%;
+}
+
+.bentoColumnRight {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* NEW COUNTDOWN UI STYLES */
+.countdownBox {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 1.5rem 0;
+}
+
+.cdItem {
+    background: #000;
+    color: var(--highlight);
+    border-radius: 12px;
+    padding: 10px 15px;
+    text-align: center;
+    min-width: 60px;
+    font-weight: 800;
+}
+
+.cdNumber {
+    font-size: 1.8rem;
+    line-height: 1;
+    display: block;
+}
+
+.cdLabel {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: #FFF;
+    letter-spacing: 0.05em;
+    margin-top: 4px;
+    display: block;
+}
+
+.bentoSmallAlt {
+    background: #FFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 30px;
+    padding: 2.5rem;
+    flex: 1;
+}
+
+.bentoSmallAlt h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.bentoSmallAlt p {
+    color: #555;
+    line-height: 1.5;
+}
+
+/* PRICING */
+.pricingSection {
+    padding: 6rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.hugeTitleCenter {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.pricingGridAlt {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.pricingCardMinimal {
+    background: #FFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 30px;
+    padding: 3rem;
+    position: relative;
+}
+
+.pricingCardLime {
+    background: var(--highlight);
+    border-radius: 30px;
+    padding: 3rem;
+    position: relative;
+    transform: translateY(-20px);
+    box-shadow: 0 20px 40px rgba(212, 246, 77, 0.2);
+}
+
+.pricingTag {
+    background: #F4F5F0;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    display: inline-block;
+    margin-bottom: 2rem;
+}
+
+.pricingTagBlack {
+    background: #000;
+    color: var(--highlight);
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    display: inline-block;
+    margin-bottom: 2rem;
+}
+
+.pricingCardMinimal h3,
+.pricingCardLime h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+}
+
+.priceNumber {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.priceNumberLime {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #000;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.priceNumberLime span {
+    font-size: 1rem;
+    color: #333;
+}
+
+.priceDesc {
+    color: #666;
+    margin-bottom: 2rem;
+    min-height: 50px;
+}
+
+.priceDescLime {
+    color: #222;
+    margin-bottom: 2rem;
+    min-height: 50px;
+    font-weight: 500;
+}
+
+.pricingList {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 3rem;
+    color: #444;
+}
+
+.pricingList li {
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.pricingListLime {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 3rem;
+    color: #000;
+}
+
+.pricingListLime li {
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.pricingBtnFilled {
+    width: 100%;
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 16px;
+    border-radius: 99px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pricingBtnBlack {
+    width: 100%;
+    background: #000;
+    color: var(--highlight);
+    border: none;
+    padding: 16px;
+    border-radius: 99px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.pricingBtnOutline {
+    width: 100%;
+    background: transparent;
+    color: #000;
+    border: 2px solid #000;
+    padding: 16px;
+    border-radius: 99px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* MASSIVE FOOTER */
+.footerMassive {
+    background: #000;
+    color: #fff;
+    padding: 6rem 4rem 4rem;
+    margin-top: auto;
+    border-radius: 40px 40px 0 0;
+}
+
+.footerTop {
+    text-align: center;
+    margin-bottom: 6rem;
+}
+
+.footerMegaText {
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800;
+    margin-bottom: 2rem;
+    line-height: 1.1;
+}
+
+.footerActionBtn {
+    background: var(--highlight);
+    color: #000;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 16px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(212, 246, 77, 0.15);
+}
+
+.footerBottomGrid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 2fr;
+    gap: 3rem;
+    padding-top: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footerBrand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.dotLime {
+    width: 10px;
+    height: 10px;
+    background: var(--highlight);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.footerList h4 {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 1.5rem;
+}
+
+.footerList p {
+    color: #888;
+    margin-bottom: 0.8rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.footerList p:hover {
+    color: #fff;
+}
+
+.footerSubscribe h4 {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.subsInputBox {
+    display: flex;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 6px;
+}
+
+.subsInputBox input {
+    background: transparent;
+    border: none;
+    padding: 10px 15px;
+    color: #fff;
+    flex: 1;
+    outline: none;
+}
+
+.subsInputBox button {
+    background: var(--highlight);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
